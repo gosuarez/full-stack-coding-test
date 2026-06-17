@@ -26,5 +26,20 @@ export class App {
                 response.status(500).send();
             }
         });
+
+        this.express.get('/user/:userId', (request: Request, response: Response) => {
+            try {
+                const user = this.userController.getUser(request.params.userId);
+
+                if (!user) {
+                    response.status(404).send({ message: 'User not found' });
+                    return;
+                }
+
+                response.status(200).send(user);
+            } catch (e) {
+                response.status(500).send();
+            }
+        });
     }
 }
